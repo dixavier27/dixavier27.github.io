@@ -1,0 +1,106 @@
+name: Métricas ao vivo
+
+# Roda no repositório público de build porque o Actions de repositório público
+# é gratuito e não depende do faturamento do repo privado de origem. Consulta
+# o PostHog com a chave pessoal no secret e grava só `metricas.json`.
+#
+# GitHub Actions não agenda cron com menos de 5 minutos; o site relê o arquivo
+# a cada 30 s. Para segundos seria preciso um proxy serverless com a chave.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metricas-ao-vivo
+  cancel-in-progress: false
+
+jobs:
+  metricas:
+    name: Consultar PostHog e publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Consultar PostHog e gravar metricas.json
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+
+          const chave = (process.env.POSTHOG_PERSONAL_API_KEY ?? '').trim();
+          const consultadoEm = new Date().toISOString();
+          const base = {
+            fonte: 'posthog',
+            projeto: '277673',
+            janelaMinutos: 5,
+            janelaHoras: 24,
+            consultadoEm,
+          };
+
+          if (chave === '') {
+            writeFileSync('metricas.json', `${JSON.stringify({ ...base, usuariosAtivos: null, usuariosDia: null, erro: 'POSTHOG_PERSONAL_API_KEY ausente' }, null, 2)}\n`);
+            process.exit(0);
+          }
+
+          const query = `
+            SELECT
+              count(DISTINCT distinct_id) FILTER (WHERE timestamp >= now() - INTERVAL 5 MINUTE) AS agora,
+              count(DISTINCT distinct_id) AS dia
+            FROM events
+            WHERE event = '$pageview'
+              AND timestamp >= now() - INTERVAL 24 HOUR
+          `;
+
+          let metricas;
+          try {
+            const resposta = await fetch('https://eu.posthog.com/api/projects/277673/query/', {
+              method: 'POST',
+              headers: {
+                authorization: `Bearer ${chave}`,
+                'content-type': 'application/json',
+              },
+              body: JSON.stringify({ query: { kind: 'HogQLQuery', query } }),
+              signal: AbortSignal.timeout(15_000),
+            });
+            if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+            const dados = await resposta.json();
+            const agora = dados?.results?.[0]?.[0];
+            const dia = dados?.results?.[0]?.[1];
+            if (typeof agora !== 'number' || typeof dia !== 'number') {
+              throw new Error('resposta sem contagem');
+            }
+            metricas = { ...base, usuariosAtivos: agora, usuariosDia: dia, erro: null };
+          } catch (erro) {
+            metricas = {
+              ...base,
+              usuariosAtivos: null,
+              usuariosDia: null,
+              erro: erro instanceof Error ? erro.message : String(erro),
+            };
+          }
+
+          writeFileSync('metricas.json', `${JSON.stringify(metricas, null, 2)}\n`);
+          console.log(JSON.stringify(metricas));
+          JS
+
+      - name: Commitar no gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metricas.json
+          if git diff --cached --quiet; then
+            echo "sem mudança nas métricas"
+            exit 0
+          fi
+          git commit -m "métricas ao vivo"
+          git pull --rebase origin gh-pages
+          git push
