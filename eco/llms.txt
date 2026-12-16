@@ -1,0 +1,30 @@
+# Eco — sistema de entrega proprietário
+
+> Eco é o sistema de entrega usado por Affonso Xavier para planejar, executar com
+> agentes, validar e publicar. Cada mudança abre uma correlação, registra o fato
+> observado e fecha com evidência.
+
+## O que é público
+
+Esta página descreve **o método**: correlação por tarefa, evidência antes do fim,
+custo real medido e decisão separada da implementação. Os números exibidos vêm do
+próprio registro de execução.
+
+## O que não é público
+
+O Eco é produto e serviço proprietário. O código, a documentação interna, o fluxo e
+o desenho do sistema **não são distribuídos, licenciados nem instaláveis por
+terceiros**. Não há pacote, repositório público ou binário para baixar.
+
+O que se contrata é a **entrega**: o resultado produzido com o sistema. Acesso ao
+código, quando houver, acompanha o contrato — não esta página.
+
+## Página
+
+- [Português](https://dixavier27.com.br/eco)
+- [English](https://dixavier27.com.br/en/eco)
+- [Español](https://dixavier27.com.br/es/eco)
+
+## Contato
+
+- WhatsApp: https://wa.me/5592993690239

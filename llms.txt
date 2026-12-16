@@ -1,0 +1,21 @@
+# dixavier27.com.br
+
+> Portfólio de Affonso Xavier, engenheiro de software. Entrega de produto ponta a ponta
+> sozinho, com um sistema próprio de planejamento, execução com agentes, validação e
+> publicação. O site é vitrine para clientes, não candidatura.
+
+## Páginas
+
+- [Português](https://dixavier27.com.br/): apresentação, casos e como o trabalho acontece
+- [English](https://dixavier27.com.br/en): same content in English
+- [Español](https://dixavier27.com.br/es): mismo contenido en español
+- [Eco](https://dixavier27.com.br/eco): o sistema de entrega, com instalação para pessoas e agentes
+
+## Produtos
+
+- [Eco](https://dixavier27.com.br/eco/llms.txt): sistema de entrega com evidência (acesso antecipado)
+- [Comandas](https://dixavier27.com.br/comandas): app de comandas para bares e restaurantes
+
+## Contato
+
+- WhatsApp: https://wa.me/5592993690239
