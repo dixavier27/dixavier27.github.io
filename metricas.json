@@ -5,7 +5,7 @@
   "janelaHoras": 24,
   "janelaDias": 7,
   "usuariosAtivos": 0,
-  "usuariosDia": 1,
+  "usuariosDia": 0,
   "usuariosSemana": 23,
   "porApp": [
     {
@@ -21,6 +21,6 @@
       "pessoas": 4
     }
   ],
-  "consultadoEm": "2026-12-17T19:11:16.322Z",
+  "consultadoEm": "2026-12-18T11:38:37.752Z",
   "erro": null
 }
