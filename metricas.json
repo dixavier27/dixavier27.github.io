@@ -5,22 +5,22 @@
   "janelaHoras": 24,
   "janelaDias": 7,
   "usuariosAtivos": 0,
-  "usuariosDia": 0,
+  "usuariosDia": 1,
   "usuariosSemana": 23,
   "porApp": [
     {
       "app": "web",
-      "pessoas": 12
+      "pessoas": 11
     },
     {
       "app": "site",
-      "pessoas": 7
+      "pessoas": 8
     },
     {
       "app": "adesao-app",
       "pessoas": 4
     }
   ],
-  "consultadoEm": "2026-12-18T11:39:14.166Z",
+  "consultadoEm": "2026-12-19T19:22:20.391Z",
   "erro": null
 }
