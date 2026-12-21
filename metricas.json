@@ -1,0 +1,22 @@
+{
+  "fonte": "posthog",
+  "projeto": "277673",
+  "janelaMinutos": 5,
+  "janelaHoras": 24,
+  "janelaDias": 7,
+  "usuariosAtivos": 1,
+  "usuariosDia": 2,
+  "usuariosSemana": 14,
+  "porApp": [
+    {
+      "app": "web",
+      "pessoas": 8
+    },
+    {
+      "app": "site",
+      "pessoas": 6
+    }
+  ],
+  "consultadoEm": "2026-12-21T21:19:04.439Z",
+  "erro": null
+}
